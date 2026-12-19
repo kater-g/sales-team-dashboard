@@ -58,9 +58,9 @@ export default function App() {
         <section className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.heroCopy}>
             <h1 id="hero-title">
-              Собственная команда.
+              Собственный отдел
               <br />
-              <span>Взвешенное решение.</span>
+              <span>продаж NovaSkill</span>
             </h1>
             <p>
               Поток обращений почти удвоился. Оцениваем нагрузку, качество
@@ -76,7 +76,7 @@ export default function App() {
             </div>
           </div>
           <aside className={styles.summary}>
-            <h2>Переходить поэтапно</h2>
+            <h2>Решение: начать с пилота</h2>
             <p>
               Запустить пилот собственной команды, сохранив подрядчика на пики
               запусков.
@@ -89,8 +89,17 @@ export default function App() {
               </span>
             </div>
             <div className={styles.summaryFoot}>
-              <span>{s.shift} в смене</span>
-              <span>{s.base} — база при 5/2</span>
+              <span>
+                <b>{s.shift}</b> в смене
+              </span>
+              <span aria-hidden="true">→</span>
+              <span>
+                <b>{s.base}</b> база при 5/2
+              </span>
+              <span aria-hidden="true">→</span>
+              <span>
+                <b>{s.recommended.join("–")}</b> с резервом
+              </span>
             </div>
             <small>
               Резерв 20–30% — аналитическое допущение. Экономическое
@@ -118,7 +127,7 @@ export default function App() {
         </div>
         <section id="demand">
           <SectionTitle
-            title="Поток растёт. Вместе с ним — нагрузка."
+            title="Поток почти удвоился за три месяца"
             text="Среднесуточные обращения за три месяца. Два типа потока показаны отдельно: их независимость не установлена."
           />
           <div className={styles.toolbar}>
@@ -136,45 +145,80 @@ export default function App() {
             <span>В среднем за день</span>
           </div>
           <div className={styles.chartGrid}>
-            {(["warm", "hot"] as const).map((type) => (
-              <div className={styles.chart} key={type}>
-                <div className={styles.chartTop}>
-                  <div>
-                    <h3>
-                      {type === "warm" ? "Тёплые контакты" : "Горячие заявки"}
-                    </h3>
-                    <Change
-                      value={
-                        type === "warm" ? month.warmGrowth : month.hotGrowth
-                      }
-                    />
-                  </div>
-                  <strong>{month[type]}</strong>
+            <div className={styles.chart}>
+              <div className={styles.chartTop}>
+                <div>
+                  <h3>Тёплые контакты</h3>
+                  <Change value={month.warmGrowth} />
                 </div>
-                <div className={styles.bars}>
-                  {months.map((m, i) => (
-                    <div className={styles.barColumn} key={m.name}>
-                      <span>{m[type]}</span>
-                      <div className={styles.barSpace}>
-                        <div
-                          className={`${styles.bar} ${type === "hot" ? styles.hotBar : ""} ${i === period ? styles.selectedBar : ""}`}
-                          style={{
-                            height: `${(m[type] / Math.max(...months.map((m) => m[type]))) * 100}%`,
-                          }}
-                        />
-                      </div>
-                      <span>{m.name}</span>
-                    </div>
-                  ))}
-                </div>
-                <p>
-                  {type === "warm"
-                    ? `+${f(growth(months[2].warm, months[0].warm))}%`
-                    : `+${f(growth(months[2].hot, months[0].hot))}%`}{" "}
-                  с июня по август · собственная шкала
-                </p>
+                <strong>
+                  {month.warm}
+                  <small>в день · {month.name.toLowerCase()}</small>
+                </strong>
               </div>
-            ))}
+              <div className={styles.bars}>
+                {months.map((m, i) => (
+                  <button
+                    className={styles.barColumn}
+                    key={m.name}
+                    aria-pressed={i === period}
+                    aria-label={`${m.name}: ${m.warm} тёплых контактов в день`}
+                    onClick={() => setPeriod(i)}
+                  >
+                    <span>{m.warm}</span>
+                    <div className={styles.barSpace}>
+                      <div
+                        className={`${styles.bar} ${i === period ? styles.selectedBar : ""}`}
+                        style={{
+                          transform: `scaleY(${m.warm / Math.max(...months.map((m) => m.warm))})`,
+                        }}
+                      />
+                    </div>
+                    <span>{m.name}</span>
+                  </button>
+                ))}
+              </div>
+              <p>
+                +{f(growth(months[2].warm, months[0].warm))}% с июня по август ·
+                отсчёт от нуля
+              </p>
+            </div>
+            <div className={styles.hotTable}>
+              <h3>Горячие заявки</h3>
+              <div className={styles.hotCurrent}>
+                <strong>{month.hot}</strong>
+                <span>
+                  в день
+                  <br />
+                  <Change value={month.hotGrowth} />
+                </span>
+              </div>
+              <table>
+                <caption>Среднесуточный поток по месяцам</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Месяц</th>
+                    <th scope="col">Заявки / день</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {months.map((m, i) => (
+                    <tr key={m.name} data-selected={i === period}>
+                      <th scope="row">
+                        {m.name}
+                        {i === period && (
+                          <span className={styles.selectedLabel}> выбран</span>
+                        )}
+                      </th>
+                      <td>{m.hot}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p>
+                +{f(growth(months[2].hot, months[0].hot))}% с июня по август
+              </p>
+            </div>
           </div>
           <div className={styles.contextRow}>
             <p>
@@ -218,13 +262,13 @@ export default function App() {
               </div>
               <div
                 className={styles.splitBar}
-                aria-label="64 процента вечером, 36 процентов в остальное время"
+                aria-label={`${d.eveningShare}% вечером, ${100 - d.eveningShare}% в другое время`}
               >
-                <span style={{ width: `${d.eveningShare}%` }} />
-                <span />
+                <span style={{ flex: d.eveningShare }} />
+                <span style={{ flex: 100 - d.eveningShare }} />
               </div>
               <div className={styles.legend}>
-                <span>64% вечером</span>
+                <span>{d.eveningShare}% вечером</span>
                 <span>{100 - d.eveningShare}% в другое время</span>
               </div>
               <p>
@@ -295,6 +339,41 @@ export default function App() {
             title="Горячим заявкам — первый приоритет"
             text="Каждый этап — доля от исходной базы в 100 обращений, а не конверсия из предыдущего этапа."
           />
+          <div
+            className={styles.conversionCompare}
+            aria-label="Сравнение полной оплаты за 14 дней"
+          >
+            <div>
+              <strong>
+                {d.funnel.warm[3]}
+                <span>%</span>
+              </strong>
+              <span>Тёплые контакты</span>
+              <div className={styles.compareTrack}>
+                <div
+                  style={{ transform: `scaleX(${d.funnel.warm[3] / 100})` }}
+                />
+              </div>
+            </div>
+            <div>
+              <strong>
+                {d.funnel.hot[3]}
+                <span>%</span>
+              </strong>
+              <span>Горячие заявки</span>
+              <div className={styles.compareTrack}>
+                <div
+                  style={{ transform: `scaleX(${d.funnel.hot[3] / 100})` }}
+                />
+              </div>
+            </div>
+            <p>
+              <b>В {f(comparison.ratio)} раза выше</b>
+              <span>
+                +{comparison.difference} п. п. к конверсии тёплых контактов
+              </span>
+            </p>
+          </div>
           <div className={styles.funnelGrid}>
             <div>
               <div className={styles.tabs} aria-label="Тип обращений">
@@ -319,7 +398,7 @@ export default function App() {
                       <b>{value}%</b>
                     </div>
                     <div className={styles.track}>
-                      <div style={{ width: `${value}%` }} />
+                      <div style={{ transform: `scaleX(${value / 100})` }} />
                     </div>
                   </div>
                 ))}
@@ -330,18 +409,9 @@ export default function App() {
               <h3>полностью оплатили</h3>
               <p>
                 {funnel === "warm"
-                  ? "7 из 100 тёплых контактов доходят до полной оплаты за 14 дней."
-                  : "43 из 100 горячих заявок доходят до полной оплаты за 14 дней. Их стоит обрабатывать в первую очередь."}
+                  ? `${funnelData[3]} из ${funnelData[0]} тёплых контактов доходят до полной оплаты за 14 дней.`
+                  : `${funnelData[3]} из ${funnelData[0]} горячих заявок доходят до полной оплаты за 14 дней. Их стоит обрабатывать в первую очередь.`}
               </p>
-              <div className={styles.comparison}>
-                <b>
-                  {d.funnel.warm[3]}% → {d.funnel.hot[3]}%
-                </b>
-                <span>
-                  +{comparison.difference} п. п. · в {f(comparison.ratio)} раза
-                  выше
-                </span>
-              </div>
               <small>
                 Это сравнение групп, а не прогноз роста продаж при ускорении
                 ответа.
@@ -362,8 +432,49 @@ export default function App() {
                   {result.status}
                 </span>
               </div>
+              <div className={styles.capacityDiagram}>
+                <div className={styles.capacityTitle}>
+                  <span>Мощность смены</span>
+                  <strong>{result.hours} ч</strong>
+                </div>
+                <div className={styles.capacityTrack}>
+                  <div
+                    data-status={result.status}
+                    style={{
+                      transform: `scaleX(${result.hours / (15 * d.usefulHours)})`,
+                    }}
+                  />
+                  <span
+                    className={styles.demandMark}
+                    style={{
+                      left: `${(d.demandHours / (15 * d.usefulHours)) * 100}%`,
+                    }}
+                  />
+                </div>
+                <div className={styles.capacityLabels}>
+                  <span>0 ч</span>
+                  <span>Потребность {d.demandHours} ч</span>
+                  <span>{15 * d.usefulHours} ч</span>
+                </div>
+              </div>
               <div className={styles.managerValue}>
-                <strong>{managers}</strong>
+                <div className={styles.stepper}>
+                  <button
+                    aria-label="Уменьшить смену"
+                    disabled={managers === 3}
+                    onClick={() => setManagers((n) => n - 1)}
+                  >
+                    −
+                  </button>
+                  <strong>{managers}</strong>
+                  <button
+                    aria-label="Увеличить смену"
+                    disabled={managers === 15}
+                    onClick={() => setManagers((n) => n + 1)}
+                  >
+                    +
+                  </button>
+                </div>
                 <label htmlFor="managers">
                   менеджеров
                   <br />
@@ -474,9 +585,8 @@ export default function App() {
         <section id="recommendation" className={styles.recommendation}>
           <div>
             <h2>
-              Сначала пилот.
-              <br />
-              Затем — решение о переходе.
+              Пилот собственной команды —
+              <br />с проверкой результата
             </h2>
             <p>
               Рекомендуем поэтапно создавать собственный отдел: {s.base}{" "}

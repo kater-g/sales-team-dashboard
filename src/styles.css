@@ -1,17 +1,17 @@
 :root {
-  font-family: Arial, "Segoe UI", sans-serif;
-  color: #202e2d;
-  background: #fafbf8;
+  font-family: "IBM Plex Sans", sans-serif;
+  color: #202b2a;
+  background: #f8f8f4;
   font-synthesis: none;
   font-variant-numeric: tabular-nums;
-  --accent: #147466;
-  --ink: #202e2d;
-  --muted: #586763;
-  --line: #d5ded8;
-  --soft: #edf3ed;
-  --radius: 12px;
-  --space: 24px;
-  --duration: 160ms;
+  --accent: #116b59;
+  --ink: #202b2a;
+  --muted: #58635f;
+  --line: #d7ddd5;
+  --soft: #ecf0e9;
+  --radius: 8px;
+  --duration: 180ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 * {
   box-sizing: border-box;
@@ -33,18 +33,12 @@ button,
 input {
   font: inherit;
 }
-button,
-a,
-input,
-summary {
-  -webkit-tap-highlight-color: transparent;
+button {
+  cursor: pointer;
 }
 a {
   color: inherit;
   text-underline-offset: 5px;
-}
-button {
-  cursor: pointer;
 }
 button,
 a,
@@ -53,19 +47,20 @@ summary {
   outline-offset: 5px;
 }
 :focus-visible {
-  outline: 3px solid #228dbe;
+  outline: 3px solid #197c9b;
 }
 ::selection {
   background: #c9e6d9;
-  color: #123e35;
+  color: #163f35;
 }
 h1,
 h2,
 h3 {
   text-wrap: balance;
+  font-weight: 500;
 }
 p {
-  line-height: 1.65;
+  line-height: 1.6;
 }
 small {
   font-size: 13px;
@@ -73,18 +68,27 @@ small {
   color: var(--muted);
 }
 input {
-  accent-color: #58c6a9;
+  accent-color: var(--accent);
 }
-button {
-  transition:
-    background var(--duration),
-    color var(--duration);
+button,
+a {
+  touch-action: manipulation;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+button:active:not(:disabled) {
+  transform: translateY(1px);
 }
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  * {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
     transition: none !important;
   }
 }
