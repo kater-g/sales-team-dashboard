@@ -18,7 +18,9 @@ npm test
 npm run build
 ```
 
-Сборка находится в `dist`. Стек: React 19, TypeScript, Vite, CSS Modules, ESLint. Визуализации сделаны CSS, дополнительных библиотек графиков и внешних API нет.
+Сборка находится в `dist`. Стек: React 19, TypeScript, Vite, CSS Modules, ESLint. Визуализации сделаны CSS, дополнительных библиотек графиков и внешних API нет. Шрифт IBM Plex Sans подключён локально через @fontsource. Столбцы графика выбирают период; кнопки и слайдер синхронно меняют численность смены. Короткие анимации учитывают prefers-reduced-motion.
+
+Визуальный аудит и переработка выполнены по методологии [Unslop — Damir Sokolovsky](https://heydamir.design/unslop), CC BY 4.0.
 
 ## Методология
 
