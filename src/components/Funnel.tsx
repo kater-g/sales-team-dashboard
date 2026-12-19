@@ -14,8 +14,8 @@ export default function Funnel() {
   const gradient = useId();
   const points = values.map((v, i) => ({
     x: 24 + i * 232,
-    top: 130 - v * 0.98,
-    bottom: 130 + v * 0.98,
+    top: 110 - v * 0.86,
+    bottom: 110 + v * 0.86,
   }));
   const path = `M ${points[0].x} ${points[0].top} ${points
     .slice(1)
@@ -62,7 +62,7 @@ export default function Funnel() {
           </div>
           <div className={styles.flowVisual}>
             <svg
-              viewBox="0 0 744 260"
+              viewBox="0 0 744 220"
               role="img"
               aria-label={`Воронка от исходной базы 100: ${values.join(" → ")}. Высота потока пропорциональна доле от исходной базы.`}
             >
@@ -78,19 +78,22 @@ export default function Funnel() {
                   <line
                     x1={p.x}
                     x2={p.x}
-                    y1="16"
-                    y2="244"
+                    y1="12"
+                    y2="208"
                     stroke="var(--surface)"
                     strokeWidth="1"
                   />
-                  <circle cx={p.x} cy="130" r="4" fill="var(--primary-dark)" />
+                  <circle cx={p.x} cy="110" r="4" fill="var(--primary-dark)" />
                 </g>
               ))}
             </svg>
           </div>
           <ol className={styles.flowStages}>
             {values.map((value, i) => (
-              <li key={stages[i]}>
+              <li
+                key={stages[i]}
+                style={{ left: `${(points[i].x / 744) * 100}%` }}
+              >
                 <strong>{value}%</strong>
                 <span>{stages[i]}</span>
               </li>

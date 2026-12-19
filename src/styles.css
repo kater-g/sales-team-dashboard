@@ -6,7 +6,7 @@
   --surface: #fff;
   --surface-secondary: #f0f3f1;
   --ink: #17211d;
-  --muted: #5e6d65;
+  --muted: #536159;
   --primary: #169b62;
   --primary-text: #107348;
   --primary-dark: #124d38;
@@ -16,6 +16,7 @@
   --line: #e3e9e5;
   --warning: #d97706;
   --warning-text: #8a4904;
+  --warning-surface: #fff3df;
   --danger: #dc5252;
   --danger-text: #a93232;
   --danger-surface: #fceaea;

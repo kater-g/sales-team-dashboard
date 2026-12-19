@@ -82,8 +82,13 @@ export default function Demand() {
                       title={`${m.name}: ${m[type]} в день`}
                       onClick={() => setPeriod(i)}
                     >
-                      <span className={styles.columnValue}>{m[type]}</span>
                       <span className={styles.columnRail}>
+                        <span
+                          className={styles.columnValue}
+                          style={{ bottom: `${(m[type] / maximum) * 100}%` }}
+                        >
+                          {m[type]}
+                        </span>
                         <span
                           className={styles.columnFill}
                           style={{ transform: `scaleY(${m[type] / maximum})` }}

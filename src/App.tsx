@@ -32,9 +32,25 @@ export default function App() {
       <div className={styles.shell}>
         <header className={styles.header}>
           <a className={styles.brand} href="#">
-            <span className={styles.brandMark} aria-hidden="true">
-              N
-            </span>
+            <svg
+              className={styles.brandMark}
+              viewBox="0 0 32 36"
+              aria-hidden="true"
+            >
+              <path
+                d="M4 30V6l24 24V6"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="5"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M12 5h8M12 31h8"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              />
+            </svg>
             NovaSkill
             <span className={styles.brandDescriptor}>Аналитика продаж</span>
           </a>
@@ -53,9 +69,9 @@ export default function App() {
           <section className={styles.hero} aria-labelledby="hero-title">
             <div className={styles.heroCopy}>
               <h1 id="hero-title">
-                Поток растёт
+                От аутсорсинга
                 <br />
-                <span>Команда — под задачу</span>
+                <span>к собственной команде</span>
               </h1>
               <p>
                 Аналитический отчёт NovaSkill для решения о переходе от
@@ -160,9 +176,25 @@ export default function App() {
         </main>
         <footer className={styles.footer}>
           <a className={styles.brand} href="#">
-            <span className={styles.brandMark} aria-hidden="true">
-              N
-            </span>
+            <svg
+              className={styles.brandMark}
+              viewBox="0 0 32 36"
+              aria-hidden="true"
+            >
+              <path
+                d="M4 30V6l24 24V6"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="5"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M12 5h8M12 31h8"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+              />
+            </svg>
             NovaSkill
           </a>
           <span>Учебный аналитический отчёт · 2026</span>

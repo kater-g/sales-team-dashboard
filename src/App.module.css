@@ -20,15 +20,10 @@
   text-decoration: none;
 }
 .brandMark {
-  display: grid;
-  place-items: center;
-  width: 34px;
+  width: 32px;
   height: 36px;
-  font-size: 27px;
-  font-weight: 700;
-  letter-spacing: -3px;
   color: var(--primary);
-  transform: skewY(-8deg);
+  flex-shrink: 0;
 }
 .brandDescriptor {
   font-size: 11px;
@@ -62,7 +57,7 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 20px;
-  padding: 32px 0 0;
+  padding: 16px 0 0;
 }
 .heroCopy {
   grid-column: span 7;
@@ -74,9 +69,9 @@
   padding: 16px 40px 16px 0;
 }
 .heroCopy h1 {
-  font-size: clamp(36px, 3.55vw, 52px);
+  font-size: clamp(34px, 3.35vw, 48px);
   line-height: 1.16;
-  letter-spacing: -1.8px;
+  letter-spacing: -1.6px;
   font-weight: 600;
 }
 .heroCopy h1 span {
@@ -128,13 +123,14 @@
   grid-column: span 5;
   position: relative;
   overflow: hidden;
-  padding: 28px 32px;
+  padding: 24px 28px;
   border-radius: 24px;
   background: linear-gradient(120deg, var(--mint), var(--primary-light));
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
   box-shadow: var(--shadow);
+  align-self: center;
 }
 .heroRecommendation::after {
   content: "";
@@ -216,13 +212,13 @@
   padding-top: 8px;
 }
 .kpi {
-  padding: 24px;
+  padding: 20px 24px;
   background: var(--surface);
   border-radius: 20px;
   box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 .kpi h2 {
   display: flex;
@@ -389,31 +385,25 @@
 .chartPlot {
   display: flex;
   gap: 12px;
-  height: 164px;
+  height: 180px;
+  padding-top: 20px;
 }
 .axis {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  position: relative;
   font-size: 11px;
   color: var(--muted);
   width: 22px;
-  padding-bottom: 30px;
+  flex-shrink: 0;
+  height: calc(100% - 28px);
+  padding: 0;
 }
 .columns {
   display: flex;
   gap: 16px;
   flex: 1;
-  background: repeating-linear-gradient(
-    to top,
-    transparent 0,
-    transparent calc(50% - 1px),
-    var(--line) calc(50% - 1px),
-    var(--line) 50%
-  );
-  background-size: 100% calc(100% - 30px);
-  background-repeat: no-repeat;
+  position: relative;
   min-width: 0;
+  background: none;
 }
 .chartColumn {
   display: flex;
@@ -430,11 +420,18 @@
   color: var(--muted);
 }
 .columnValue {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, -6px);
   font-size: 12px;
   color: var(--ink);
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
 }
 .columnRail {
-  height: 100%;
+  flex: 1;
+  position: relative;
   width: 100%;
   max-width: 64px;
   display: flex;
@@ -453,12 +450,7 @@
 .chartColumn[aria-pressed="true"] .columnFill {
   background: linear-gradient(0deg, var(--primary), var(--lime));
 }
-.hotPanel .columnFill {
-  background: var(--surface-secondary);
-}
-.hotPanel .chartColumn[aria-pressed="true"] .columnFill {
-  background: var(--primary);
-}
+
 .chartColumn[aria-pressed="true"] > span:last-child {
   color: var(--primary-text);
   font-weight: 600;
@@ -741,17 +733,23 @@
   height: auto;
 }
 .flowStages {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+  position: relative;
+  display: block;
+  min-height: 84px;
   list-style: none;
   padding: 0;
   margin: 0;
 }
 .flowStages li {
+  position: absolute;
+  top: 0;
+  width: 24%;
   display: flex;
   flex-direction: column;
   gap: 8px;
+  transform: translateX(-50%);
+  align-items: center;
+  text-align: center;
 }
 .flowStages strong {
   font-size: 24px;
@@ -867,7 +865,7 @@
   align-items: center;
   justify-content: center;
   gap: 32px;
-  padding: 28px 0 16px;
+  padding: 20px 0 8px;
 }
 .calcControls button {
   width: 44px;
@@ -1104,17 +1102,24 @@
 .method summary {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  position: relative;
   cursor: pointer;
-  font-size: 12px;
-  min-height: 44px;
-  width: fit-content;
-  color: var(--muted);
+  font-size: 13px;
+  min-height: 48px;
+  width: 100%;
+  padding: 14px 48px 14px 18px;
+  color: var(--primary-dark);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
 }
 .method summary::after {
   content: "+";
-  font-size: 18px;
-  padding-left: 8px;
+  position: absolute;
+  right: 18px;
+  font-size: 20px;
+  line-height: 1;
 }
 .method[open] summary::after {
   content: "−";
@@ -2136,37 +2141,155 @@
   }
 }
 
-/* Grid rows keep zero, midpoint and maximum aligned with both chart rails. */
-.chartColumn {
-  display: grid;
-  grid-template-rows: 20px minmax(0, 1fr) 22px;
-  justify-items: center;
-  gap: 6px;
-}
-.axis {
-  padding-top: 26px;
-  padding-bottom: 28px;
-}
-.columns {
-  background-size: 100% calc(100% - 54px);
-  background-position: 0 26px;
-}
-
 .staffRows dd {
   order: -1;
 }
-.flowStages li:nth-child(2),
-.flowStages li:nth-child(3) {
-  align-items: center;
-  text-align: center;
-}
-.flowStages li:last-child {
-  align-items: flex-end;
-  text-align: right;
-}
+
 @media (max-width: 600px) {
   .flowStages li:nth-child(n) {
     align-items: center;
     text-align: left;
+  }
+}
+
+.axis span {
+  position: absolute;
+  right: 0;
+  line-height: 16px;
+  transform: translateY(-50%);
+}
+.axis span:first-child {
+  top: 0;
+}
+.axis span:nth-child(2) {
+  top: 50%;
+}
+.axis span:last-child {
+  top: 100%;
+}
+.columns::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 28px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--line), var(--line)) top/100% 1px no-repeat,
+    linear-gradient(var(--line), var(--line)) center/100% 1px no-repeat,
+    linear-gradient(var(--line), var(--line)) bottom/100% 1px no-repeat;
+}
+.chartColumn > span:last-child {
+  height: 20px;
+  line-height: 20px;
+  flex-shrink: 0;
+}
+.flowStages li:first-child {
+  transform: none;
+  align-items: flex-start;
+  text-align: left;
+  width: 18%;
+}
+.flowStages li:last-child {
+  transform: translateX(-100%);
+  align-items: flex-end;
+  text-align: right;
+  width: 18%;
+}
+.attentionTag {
+  font-size: 11px;
+  color: var(--warning-text);
+  background: var(--warning-surface);
+  padding: 7px 10px;
+  border-radius: 8px;
+}
+.responseHero > strong {
+  color: var(--warning-text);
+}
+.responseRows > div:last-child b {
+  color: var(--warning-text);
+}
+.responseRows > div:last-child .responseTrack > span {
+  background: var(--warning);
+}
+.status[data-status="Баланс"] {
+  color: var(--warning-text);
+  background: var(--warning-surface);
+}
+.capacityFill[data-status="Баланс"] {
+  background: var(--warning);
+}
+.calcResults p[data-status="Баланс"] {
+  color: var(--warning-text);
+  background: var(--warning-surface);
+}
+.planNumber {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lime);
+  flex-shrink: 0;
+  min-width: 24px;
+}
+.method[open] summary {
+  background: var(--mint);
+  border-color: var(--primary-light);
+}
+.calcControls button:disabled {
+  background: var(--surface-secondary);
+}
+@media (hover: hover) and (pointer: fine) {
+  .method summary:hover {
+    border-color: var(--primary-text);
+  }
+  .primaryButton:active,
+  .lightButton:active {
+    transform: translateY(1px);
+  }
+}
+@media (min-width: 1600px) {
+  .hero {
+    padding-top: 24px;
+  }
+}
+@media (max-width: 600px) {
+  .hero {
+    padding-top: 12px;
+  }
+  .heroCopy h1 {
+    font-size: 34px;
+  }
+  .heroRecommendation {
+    padding: 24px;
+    gap: 16px;
+  }
+  .kpi {
+    padding: 16px;
+    gap: 8px;
+  }
+  .chartPlot {
+    height: 176px;
+  }
+  .calcControls {
+    padding: 16px 0 8px;
+  }
+  .flowStages {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 0;
+  }
+  .flowStages li:nth-child(n) {
+    position: static;
+    transform: none;
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    text-align: left;
+  }
+  .flowStages strong {
+    width: 56px;
+  }
+  .method summary {
+    font-size: 12px;
+    padding: 14px 42px 14px 14px;
   }
 }
