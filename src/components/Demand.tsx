@@ -19,7 +19,7 @@ export default function Demand() {
     >
       <div className={styles.sectionHeading}>
         <div>
-          <h2 id="demand-title">Растущий поток. Новые требования.</h2>
+          <h2 id="demand-title">Как менялся входящий поток</h2>
           <p>Среднесуточные обращения · июнь — август 2026</p>
         </div>
         <div className={styles.tabs} aria-label="Период">

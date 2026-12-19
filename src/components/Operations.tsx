@@ -17,7 +17,7 @@ export default function Operations() {
     >
       <div className={styles.sectionHeading}>
         <div>
-          <h2 id="operations-title">Вечером лиды. Ответ — позже.</h2>
+          <h2 id="operations-title">Нагрузка и скорость обработки</h2>
           <p>Распределение нагрузки и скорость обработки</p>
         </div>
         <span className={styles.sectionMeta}>

@@ -157,11 +157,11 @@ export default function Workforce() {
                 [s.base, "сотрудников при 5/2", "рекомендуемый базовый график"],
               ].map(([value, label, hint]) => (
                 <div key={label}>
-                  <dd>{value}</dd>
                   <dt>
                     {label}
                     <span>{hint}</span>
                   </dt>
+                  <dd>{value}</dd>
                 </div>
               ))}
             </dl>
