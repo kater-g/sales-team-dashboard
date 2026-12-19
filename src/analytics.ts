@@ -57,7 +57,15 @@ export const staffing = (() => {
     recommended: source.reserve.map((r) => Math.ceil(base * (1 + r))),
   };
 })();
-export function capacity(managers: number) {
+type CapacityResult = {
+  hours: number;
+  perPerson: number;
+  balance: number;
+  utilization: number;
+  status: "Дефицит" | "Баланс" | "Резерв";
+};
+
+export function capacity(managers: number): CapacityResult {
   if (!Number.isInteger(managers) || managers < 1)
     throw new RangeError(
       "Количество менеджеров должно быть положительным целым числом",

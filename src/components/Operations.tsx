@@ -12,32 +12,47 @@ export default function Operations() {
   return (
     <section
       id="operations"
-      className={styles.section}
+      className={styles["report-section"]}
       aria-labelledby="operations-title"
     >
-      <div className={styles.sectionHeading}>
+      <div className={styles["report-section__heading"]}>
         <div>
-          <h2 id="operations-title">Нагрузка и скорость обработки</h2>
-          <p>Вечерняя концентрация потока и текущий процесс ответа</p>
+          <h2 className={styles["report-section__title"]} id="operations-title">
+            Нагрузка и скорость обработки
+          </h2>
+          <p className={styles["report-section__description"]}>
+            Вечерняя концентрация потока и текущий процесс ответа
+          </p>
         </div>
-        <span className={styles.sectionMeta}>
+        <span className={styles["report-section__meta"]}>
           Отдел работает 7 дней в неделю
         </span>
       </div>
-      <div className={styles.operationsGrid}>
-        <article className={`${styles.panel} ${styles.eveningPanel}`}>
-          <h3>
-            <span className={styles.iconBox}>
+      <div className={styles["operations"]}>
+        <article
+          className={`${styles["analytics-card"]} ${styles["evening-flow"]}`}
+        >
+          <h3 className={styles["analytics-card__title"]}>
+            <span className={styles["icon-badge"]}>
               <Moon size={18} aria-hidden="true" />
             </span>
             Вечерний поток
           </h3>
-          <div className={styles.eveningBody}>
-            <div className={styles.donut}>
-              <svg viewBox="0 0 160 160" aria-hidden="true">
-                <circle className={styles.donutBase} cx="80" cy="80" r="64" />
+          <div className={styles["evening-flow__body"]}>
+            <div className={styles["donut"]}>
+              <svg
+                className={styles["donut__svg"]}
+                viewBox="0 0 160 160"
+                aria-hidden="true"
+              >
                 <circle
-                  className={styles.donutValue}
+                  className={`${styles["donut__segment--remainder"]} ${styles["donut__segment"]}`}
+                  cx="80"
+                  cy="80"
+                  r="64"
+                />
+                <circle
+                  className={`${styles["donut__segment--evening"]} ${styles["donut__segment"]}`}
                   cx="80"
                   cy="80"
                   r="64"
@@ -45,125 +60,161 @@ export default function Operations() {
                   strokeDasharray={`${d.eveningShare} ${100 - d.eveningShare}`}
                 />
               </svg>
-              <strong>
+              <strong className={styles["donut__value"]}>
                 {d.eveningShare}
-                <span>%</span>
+                <span className={styles["donut__unit"]}>%</span>
               </strong>
             </div>
-            <div>
-              <b>
+            <div className={styles["evening-flow__details"]}>
+              <b className={styles["evening-flow__time"]}>
                 {d.eveningStart}–{d.eveningEnd}
               </b>
-              <p>главное окно входящего потока</p>
-              <div className={styles.legend}>
-                <span>
-                  <i />
+              <p className={styles["evening-flow__description"]}>
+                главное окно входящего потока
+              </p>
+              <div className={styles["chart-legend"]}>
+                <span className={styles["chart-legend__item"]}>
+                  <i className={styles["chart-legend__marker"]} />
                   {d.eveningShare}% вечером
                 </span>
-                <span>
-                  <i />
+                <span className={styles["chart-legend__item"]}>
+                  <i
+                    className={`${styles["chart-legend__marker"]} ${styles["chart-legend__marker--remainder"]}`}
+                  />
                   {100 - d.eveningShare}% в другое время
                 </span>
               </div>
             </div>
           </div>
-          <small>
+          <small className={styles["evening-flow__note"]}>
             Пик запуска обычно длится {d.peakDays} дня. Почасовое распределение
             оставшихся 36% неизвестно.
           </small>
         </article>
-        <article className={`${styles.panel} ${styles.speedPanel}`}>
-          <div className={styles.panelHeading}>
-            <h3>
-              <span className={styles.iconBox}>
+        <article
+          className={`${styles["analytics-card"]} ${styles["response-time"]}`}
+        >
+          <div className={styles["analytics-card__heading"]}>
+            <h3 className={styles["analytics-card__title"]}>
+              <span className={styles["icon-badge"]}>
                 <Clock3 size={18} aria-hidden="true" />
               </span>
               Скорость первого ответа
             </h3>
-            <span className={styles.attentionTag}>Требует внимания</span>
+            <span className={styles["response-time__badge"]}>
+              Требует внимания
+            </span>
           </div>
-          <div className={styles.responseHero}>
-            <strong>{d.response.median}</strong>
-            <span>медиана первого касания</span>
+          <div className={styles["response-time__summary"]}>
+            <strong className={styles["response-time__median"]}>
+              {d.response.median}
+            </strong>
+            <span className={styles["response-time__label"]}>
+              медиана первого касания
+            </span>
           </div>
-          <div className={styles.responseRows}>
+          <div className={styles["response-time__rows"]}>
             {[
-              ["За 15 минут", d.response.within15],
-              ["За 3 рабочих часа", d.response.within3h],
-              ["Сначала только автоматика", d.response.automation],
-            ].map(([label, value]) => (
-              <div key={label}>
-                <span>{label}</span>
-                <span className={styles.responseTrack}>
+              {
+                label: "За 15 минут",
+                value: d.response.within15,
+                automated: false,
+              },
+              {
+                label: "За 3 рабочих часа",
+                value: d.response.within3h,
+                automated: false,
+              },
+              {
+                label: "Сначала только автоматика",
+                value: d.response.automation,
+                automated: true,
+              },
+            ].map(({ label, value, automated }) => (
+              <div className={styles["response-time__row"]} key={label}>
+                <span className={styles["response-time__row-label"]}>
+                  {label}
+                </span>
+                <span className={styles["response-time__track"]}>
                   <span
-                    style={{ transform: `scaleX(${Number(value) / 100})` }}
+                    className={`${styles["response-time__fill"]} ${automated ? styles["response-time__fill--automation"] : ""}`}
+                    style={{ transform: `scaleX(${value / 100})` }}
                   />
                 </span>
-                <b>{value}%</b>
+                <b
+                  className={`${styles["response-time__value"]} ${automated ? styles["response-time__value--automation"] : ""}`}
+                >
+                  {value}%
+                </b>
               </div>
             ))}
           </div>
-          <small>
+          <small className={styles["response-time__note"]}>
             Доли пересекаются. Ответ за 15 минут может входить в ответ за 3
             часа. Человек после автоматики подключается позже или не
             подключается.
           </small>
         </article>
-        <article className={`${styles.panel} ${styles.teamPanel}`}>
-          <div className={styles.panelHeading}>
-            <h3>
-              <span className={styles.iconBox}>
+        <article
+          className={`${styles["analytics-card"]} ${styles["contractor-team"]}`}
+        >
+          <div className={styles["analytics-card__heading"]}>
+            <h3 className={styles["analytics-card__title"]}>
+              <span className={styles["icon-badge"]}>
                 <Headphones size={18} aria-hidden="true" />
               </span>
               Команда подрядчика
             </h3>
-            <span className={styles.unit}>
+            <span className={styles["analytics-card__unit"]}>
               на менеджера в день, если не указано иное
             </span>
           </div>
-          <dl className={styles.teamMetrics}>
-            {[
-              [Users, "В штате", d.team.staff, "менеджеров"],
-              [Users, "В среднем в смене", f(d.team.shift), "менеджера"],
-              [Phone, "Попыток звонка", d.team.calls, "попыток"],
-              [MessageSquare, "Сообщений", d.team.messages, "сообщений"],
+          <dl className={styles["contractor-team__metrics"]}>
+            {(
               [
-                Phone,
-                "Телефонная активность",
-                d.team.phoneMinutes,
-                "минут, включая гудки",
-              ],
-              [
-                Clock3,
-                "Зафиксированная активность",
-                f(d.team.activityHours),
-                "часа",
-              ],
-            ].map(([Icon, label, value, unit]) => {
-              const MetricIcon = Icon as typeof Users;
-              return (
-                <div key={String(label)}>
-                  <dt>
-                    <MetricIcon size={15} aria-hidden="true" />
-                    {String(label)}
-                  </dt>
-                  <dd>
-                    {String(value)}
-                    <span>{String(unit)}</span>
-                  </dd>
-                </div>
-              );
-            })}
+                [Users, "В штате", d.team.staff, "менеджеров"],
+                [Users, "В среднем в смене", f(d.team.shift), "менеджера"],
+                [Phone, "Попыток звонка", d.team.calls, "попыток"],
+                [MessageSquare, "Сообщений", d.team.messages, "сообщений"],
+                [
+                  Phone,
+                  "Телефонная активность",
+                  d.team.phoneMinutes,
+                  "минут, включая гудки",
+                ],
+                [
+                  Clock3,
+                  "Зафиксированная активность",
+                  f(d.team.activityHours),
+                  "часа",
+                ],
+              ] as const
+            ).map(([MetricIcon, label, value, unit]) => (
+              <div className={styles["contractor-team__metric"]} key={label}>
+                <dt className={styles["contractor-team__label"]}>
+                  <MetricIcon size={15} aria-hidden="true" />
+                  {label}
+                </dt>
+                <dd className={styles["contractor-team__value"]}>
+                  {value}
+                  <span className={styles["contractor-team__unit"]}>
+                    {unit}
+                  </span>
+                </dd>
+              </div>
+            ))}
           </dl>
-          <p className={styles.teamNote}>
-            <b>≈ {f(d.team.shift * d.team.activityHours, 0)} ч</b>{" "}
+          <p className={styles["contractor-team__note"]}>
+            <b className={styles["contractor-team__emphasis"]}>
+              ≈ {f(d.team.shift * d.team.activityHours, 0)} ч
+            </b>{" "}
             зафиксированной активности команды в день. Активность и полезная
             работа — разные показатели; сравнение с потребностью в{" "}
             {d.demandHours} ч не доказывает избыток мощности.
           </p>
         </article>
       </div>
-      <p className={styles.sectionNote}>
+      <p className={styles["report-section__note"]}>
         Нужно пересмотреть распределение смен и процессы обработки. Одной
         численностью задержку ответа объяснить нельзя.
       </p>

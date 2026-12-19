@@ -29,39 +29,53 @@ export default function Funnel() {
   return (
     <section
       id="funnel"
-      className={styles.section}
+      className={styles["report-section"]}
       aria-labelledby="funnel-title"
     >
-      <div className={styles.sectionHeading}>
+      <div className={styles["report-section__heading"]}>
         <div>
-          <h2 id="funnel-title">Горячие заявки — первый приоритет</h2>
-          <p>Путь от первого контакта до полной оплаты</p>
+          <h2 className={styles["report-section__title"]} id="funnel-title">
+            Горячие заявки — первый приоритет
+          </h2>
+          <p className={styles["report-section__description"]}>
+            Путь от первого контакта до полной оплаты
+          </p>
         </div>
-        <div className={styles.tabs} aria-label="Тип обращений">
+        <div className={styles["segmented-control"]} aria-label="Тип обращений">
           <button
+            className={styles["segmented-control__button"]}
             aria-pressed={type === "warm"}
             onClick={() => setType("warm")}
           >
             Тёплые контакты
           </button>
-          <button aria-pressed={type === "hot"} onClick={() => setType("hot")}>
+          <button
+            className={styles["segmented-control__button"]}
+            aria-pressed={type === "hot"}
+            onClick={() => setType("hot")}
+          >
             Горячие заявки
           </button>
         </div>
       </div>
-      <div className={styles.funnelGrid}>
-        <article className={`${styles.panel} ${styles.flowPanel}`}>
-          <div className={styles.panelHeading}>
-            <h3>
-              <span className={styles.iconBox}>
+      <div className={styles["funnel"]}>
+        <article
+          className={`${styles["analytics-card"]} ${styles["sales-flow"]}`}
+        >
+          <div className={styles["analytics-card__heading"]}>
+            <h3 className={styles["analytics-card__title"]}>
+              <span className={styles["icon-badge"]}>
                 <Filter size={18} aria-hidden="true" />
               </span>
               Воронка {type === "warm" ? "тёплых контактов" : "горячих заявок"}
             </h3>
-            <span className={styles.unit}>База — 100 обращений</span>
+            <span className={styles["analytics-card__unit"]}>
+              База — 100 обращений
+            </span>
           </div>
-          <div className={styles.flowVisual}>
+          <div className={styles["sales-flow__visual"]}>
             <svg
+              className={styles["sales-flow__svg"]}
               viewBox="0 0 744 220"
               role="img"
               aria-label={`Воронка от исходной базы 100: ${values.join(" → ")}. Высота потока пропорциональна доле от исходной базы.`}
@@ -94,59 +108,74 @@ export default function Funnel() {
               ))}
             </svg>
           </div>
-          <ol className={styles.flowStages}>
+          <ol className={styles["sales-flow__stages"]}>
             {values.map((value, i) => (
               <li
+                className={styles["sales-flow__stage"]}
                 key={stages[i]}
                 style={{ left: `${(points[i].x / 744) * 100}%` }}
               >
-                <strong>{value}%</strong>
-                <span>{stages[i]}</span>
+                <strong className={styles["sales-flow__value"]}>
+                  {value}%
+                </strong>
+                <span className={styles["sales-flow__label"]}>{stages[i]}</span>
               </li>
             ))}
           </ol>
-          <p className={styles.flowCaption}>
+          <p className={styles["sales-flow__caption"]}>
             Каждый этап — доля от первоначальных 100, а не конверсия из
             предыдущего этапа.
           </p>
         </article>
-        <aside className={`${styles.panel} ${styles.conversionPanel}`}>
-          <h3>
-            <span className={styles.iconBox}>
+        <aside
+          className={`${styles["analytics-card"]} ${styles["conversion"]}`}
+        >
+          <h3
+            className={`${styles["analytics-card__title"]} ${styles["conversion__title"]}`}
+          >
+            <span className={styles["icon-badge"]}>
               <CircleCheck size={18} aria-hidden="true" />
             </span>
             Полная оплата за 14 дней
           </h3>
-          <div className={styles.conversionPair}>
-            <div>
-              <strong>
+          <div className={styles["conversion__pair"]}>
+            <div className={styles["conversion__group"]}>
+              <strong className={styles["conversion__value"]}>
                 {d.funnel.warm[3]}
-                <span>%</span>
+                <span className={styles["conversion__unit"]}>%</span>
               </strong>
-              <span>Тёплые</span>
+              <span className={styles["conversion__label"]}>Тёплые</span>
             </div>
-            <ArrowUpRight size={24} aria-hidden="true" />
-            <div>
-              <strong>
+            <ArrowUpRight
+              className={styles["conversion__arrow"]}
+              size={24}
+              aria-hidden="true"
+            />
+            <div className={styles["conversion__group"]}>
+              <strong
+                className={`${styles["conversion__value"]} ${styles["conversion__value--hot"]}`}
+              >
                 {d.funnel.hot[3]}
-                <span>%</span>
+                <span className={styles["conversion__unit"]}>%</span>
               </strong>
-              <span>Горячие</span>
+              <span className={styles["conversion__label"]}>Горячие</span>
             </div>
           </div>
-          <div className={styles.conversionDifference}>
-            <b>×{f(comparison.ratio)}</b>
-            <span>
+          <div className={styles["conversion__difference"]}>
+            <b className={styles["conversion__ratio"]}>
+              ×{f(comparison.ratio)}
+            </b>
+            <span className={styles["conversion__ratio-label"]}>
               выше конверсия
               <br />+{comparison.difference} п. п.
             </span>
           </div>
-          <p>
+          <p className={styles["conversion__description"]}>
             {type === "hot"
               ? "Горячие заявки стоит обрабатывать в первую очередь."
               : "Тёплым контактам нужен последовательный процесс сопровождения."}
           </p>
-          <small>
+          <small className={styles["conversion__note"]}>
             Сравнение групп не доказывает конкретный прирост продаж при
             сокращении времени ответа.
           </small>
