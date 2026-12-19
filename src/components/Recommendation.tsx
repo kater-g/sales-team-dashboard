@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Flag, Target } from "lucide-react";
+import { ArrowUpRight, Flag, Target } from "lucide-react";
 import { staffing as s } from "../analytics";
 import styles from "../App.module.css";
 export default function Recommendation() {
@@ -35,9 +35,11 @@ export default function Recommendation() {
             "Приоритизировать горячие заявки",
             "Сохранить подрядчика на пики запусков",
             "Сравнить пилот с текущей моделью",
-          ].map((step) => (
+          ].map((step, index) => (
             <li key={step}>
-              <Check size={16} aria-hidden="true" />
+              <span className={styles.planNumber} aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
               {step}
             </li>
           ))}

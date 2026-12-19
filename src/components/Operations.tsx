@@ -18,7 +18,7 @@ export default function Operations() {
       <div className={styles.sectionHeading}>
         <div>
           <h2 id="operations-title">Нагрузка и скорость обработки</h2>
-          <p>Распределение нагрузки и скорость обработки</p>
+          <p>Вечерняя концентрация потока и текущий процесс ответа</p>
         </div>
         <span className={styles.sectionMeta}>
           Отдел работает 7 дней в неделю
@@ -80,7 +80,7 @@ export default function Operations() {
               </span>
               Скорость первого ответа
             </h3>
-            <span className={styles.softTag}>Текущая модель</span>
+            <span className={styles.attentionTag}>Требует внимания</span>
           </div>
           <div className={styles.responseHero}>
             <strong>{d.response.median}</strong>
@@ -156,10 +156,10 @@ export default function Operations() {
             })}
           </dl>
           <p className={styles.teamNote}>
-            <b>{f(d.team.shift * d.team.activityHours, 2)} ч</b> зафиксированной
-            активности команды в день. Активность и полезная работа — разные
-            показатели; сравнение с потребностью в {d.demandHours} ч не
-            доказывает избыток мощности.
+            <b>≈ {f(d.team.shift * d.team.activityHours, 0)} ч</b>{" "}
+            зафиксированной активности команды в день. Активность и полезная
+            работа — разные показатели; сравнение с потребностью в{" "}
+            {d.demandHours} ч не доказывает избыток мощности.
           </p>
         </article>
       </div>
