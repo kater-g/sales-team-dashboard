@@ -91,7 +91,7 @@ export default function Demand() {
                         </span>
                         <span
                           className={styles.columnFill}
-                          style={{ transform: `scaleY(${m[type] / maximum})` }}
+                          style={{ height: `${(m[type] / maximum) * 100}%` }}
                         />
                       </span>
                       <span>{m.name}</span>

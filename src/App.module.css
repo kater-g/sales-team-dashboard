@@ -439,6 +439,7 @@
   min-height: 0;
 }
 .columnFill {
+  border: 1.5px solid var(--chart-outline);
   height: 100%;
   width: 100%;
   display: block;
@@ -448,6 +449,7 @@
   transition: background var(--duration);
 }
 .chartColumn[aria-pressed="true"] .columnFill {
+  border: 1.5px solid var(--chart-outline);
   background: linear-gradient(0deg, var(--primary), var(--lime));
 }
 
@@ -570,7 +572,7 @@
   stroke-width: 13;
 }
 .donutBase {
-  stroke: var(--line);
+  stroke: var(--chart-neutral);
 }
 .donutValue {
   stroke: var(--primary);
@@ -615,7 +617,7 @@
   border-radius: 50%;
 }
 .legend span:last-child i {
-  background: var(--series-neutral);
+  background: var(--chart-neutral);
 }
 .responseHero {
   display: flex;
@@ -668,7 +670,7 @@
   border-radius: 6px;
 }
 .responseRows > div:last-child .responseTrack > span {
-  background: var(--series-neutral);
+  background: var(--chart-neutral);
 }
 .teamPanel {
   grid-column: 1/-1;
@@ -897,18 +899,19 @@
   width: 100%;
   height: 44px;
   cursor: pointer;
-  background: transparent;
+  background: linear-gradient(var(--control-track), var(--control-track))
+    center / 100% 8px no-repeat;
   appearance: none;
   -webkit-appearance: none;
 }
 .slider::-webkit-slider-runnable-track {
   height: 8px;
-  background: var(--mint);
+  background: transparent;
   border-radius: 8px;
 }
 .slider::-moz-range-track {
   height: 8px;
-  background: var(--mint);
+  background: transparent;
   border-radius: 8px;
 }
 .slider::-webkit-slider-thumb {
@@ -963,6 +966,7 @@
   border-radius: 6px;
 }
 .capacityFill {
+  box-shadow: inset 0 0 0 2px var(--chart-outline);
   width: 100%;
   height: 100%;
   background: linear-gradient(90deg, var(--primary), var(--lime));
@@ -1286,6 +1290,7 @@
     background: var(--mint);
   }
   .chartColumn:hover .columnFill {
+    border: 1.5px solid var(--chart-outline);
     background: var(--primary);
   }
   .chartColumn:focus-visible .columnValue {
@@ -2292,4 +2297,19 @@
     font-size: 12px;
     padding: 14px 42px 14px 14px;
   }
+}
+
+/* Preserve pastel fills while making the meaningful data boundary meet 1.4.11. */
+.capacityFill[data-status="Дефицит"] {
+  box-shadow: inset 0 0 0 2px var(--danger-text);
+}
+.capacityFill[data-status="Баланс"] {
+  box-shadow: inset 0 0 0 2px var(--warning-text);
+}
+.recommendation :focus-visible {
+  outline-color: var(--lime);
+}
+
+.responseRows > div:last-child .responseTrack > span {
+  box-shadow: inset 0 0 0 1px var(--warning-text);
 }

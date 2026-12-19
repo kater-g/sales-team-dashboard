@@ -72,7 +72,13 @@ export default function Funnel() {
                   <stop offset="100%" stopColor="var(--primary)" />
                 </linearGradient>
               </defs>
-              <path d={path} fill={`url(#${gradient})`} fillOpacity=".7" />
+              <path
+                d={path}
+                fill={`url(#${gradient})`}
+                fillOpacity=".7"
+                stroke="var(--chart-outline)"
+                strokeWidth="1.5"
+              />
               {points.map((p, i) => (
                 <g key={stages[i]}>
                   <line
@@ -80,7 +86,7 @@ export default function Funnel() {
                     x2={p.x}
                     y1="12"
                     y2="208"
-                    stroke="var(--surface)"
+                    stroke="var(--primary-dark)"
                     strokeWidth="1"
                   />
                   <circle cx={p.x} cy="110" r="4" fill="var(--primary-dark)" />
